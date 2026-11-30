@@ -1,5 +1,7 @@
 using AiTaskAssistant.Api.Data;
 using Microsoft.EntityFrameworkCore;
+using AiTaskAssistant.Api.Features.Tasks;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddScoped<TaskService>();
 
 var app = builder.Build();
 
